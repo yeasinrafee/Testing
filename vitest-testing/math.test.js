@@ -35,3 +35,33 @@ it('it should provide correct sum if an array numeric string is provided', () =>
   // assertion
   expect(result).toBe(expectedResult);
 });
+
+it('it should throw an error if no argument is passed', () => {
+  const resultFn = () => {
+    add();
+  };
+  expect(resultFn).toThrow();
+});
+
+it('it should throw an error if multiple argument is provided', () => {
+  const resultFn = () => {
+    add(1, 2, 3);
+  };
+  expect(resultFn).toThrow();
+});
+
+it('it should throw an error if no argument id passed', () => {
+  const resultFn = () => {
+    add();
+  };
+
+  expect(resultFn).toThrow();
+});
+
+it('it should throw an error if multiple argument is provided', () => {
+  const resultFn = () => {
+    add(1, 2, 3);
+  };
+
+  expect(resultFn).toThrow(/is not iterable/i);
+});
